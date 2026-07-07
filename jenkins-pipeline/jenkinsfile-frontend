@@ -19,7 +19,7 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'main', credentialsId: 'GITHUB', url: 'https://github.com/Savitha0902/three-tier-devsecops-project'
+                git branch: 'main', credentialsId: 'GITHUB', url: 'https://github.com/Savitha0902/three-tier-devsecops-project.git'
             }
         }
         stage('Sonarqube Analysis') {
@@ -31,7 +31,7 @@ pipeline {
                             -Dsonar.projectKey=frontend \
                             -Dsonar.sources=. \
                             -Dsonar.host.url=http://3.235.108.34:9000 \
-                            -Dsonar.token=sqp_e5240b67165722deebc3797e55d48e854ec0f097
+                            -Dsonar.token=squ_b6bede1c9081d85fa9ee3ec617ac7481b957c48f
                            
     
   
@@ -91,7 +91,7 @@ pipeline {
         }
         stage('Checkout Code') {
             steps {
-                git branch: 'main', credentialsId: 'GITHUB', url: 'https://github.com/Savitha0902/three-tier-devsecops-project'
+                git branch: 'main', credentialsId: 'GITHUB', url: 'https://github.com/Savitha0902/three-tier-devsecops-project.git'
             }
         }
         stage('Update Deployment file') {
